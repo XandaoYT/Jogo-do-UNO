@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNO Online Profissional</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+<div id="game">
+    <header>
+        <h1>UNO Online</h1>
+        <input type="text" id="roomInput" placeholder="Nome da sala">
+        <button id="joinBtn">Entrar</button>
+    </header>
+
+    <main>
+        <section id="gameBoard">
+            <div id="discardPile"><h2>Monte de Descarte</h2><div id="topCard"></div></div>
+            <div id="drawPile"><h2>Monte de Compra</h2><button id="drawBtn">Comprar Carta</button></div>
+        </section>
+
+        <section id="playerArea"><h2>Sua Mão</h2><div id="playerHand"></div></section>
+        <section id="opponentsArea"><h2>Oponentes</h2><div id="opponentsHands"></div></section>
+    </main>
+
+    <div id="message"></div>
+
+    <footer>
+        <p>UNO Online Profissional com IA, multiplayer e sons 🎮</p>
+    </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

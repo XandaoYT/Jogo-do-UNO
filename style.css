@@ -1,0 +1,30 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+body { background: linear-gradient(to bottom,#071029,#0f1724); color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px; }
+#game { background: rgba(255,255,255,0.03); border-radius:12px; padding:20px; max-width:1000px; width:100%; box-shadow:0 8px 30px rgba(2,6,23,0.7); }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+header h1{font-size:24px;}
+header button, #roomInput{padding:8px 12px; border-radius:6px; border:none;}
+header button{background-color:#1f2937; color:#fff; cursor:pointer;}
+header button:hover{background-color:#2e3b4e;}
+main { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+#gameBoard { display:flex; gap:20px; flex-direction:column; flex:1; }
+#discardPile, #drawPile, #playerArea, .opponentHand { background: rgba(255,255,255,0.05); border-radius:10px; padding:12px; min-height:180px; text-align:center; }
+#topCard { width:80px; height:120px; margin:10px auto; border-radius:8px; background-color:#444; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:20px; }
+#playerHand, .opponentHand { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; justify-content:center; }
+.card { width:70px; height:100px; border-radius:8px; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:18px; color:#fff; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.5); transition: transform 0.2s ease; }
+.card.red{ background: linear-gradient(to bottom,#ff7b7b,#ff4a4a); }
+.card.blue{ background: linear-gradient(to bottom,#8fc7ff,#2b90ff); color:#013058; }
+.card.green{ background: linear-gradient(to bottom,#8cffb8,#1fb954); color:#012a14; }
+.card.yellow{ background: linear-gradient(to bottom,#fff29a,#ffd400); color:#3a3000; }
+.card.wild{ background: linear-gradient(to bottom,#4b4b4b,#111); color:#fff; }
+@keyframes moveToDiscard {0%{transform:translateY(0) scale(1);opacity:1;}50%{transform:translateY(-50px) scale(1.1);opacity:0.8;}100%{transform:translateY(0) scale(1);opacity:1;}}
+.card.animate{animation:moveToDiscard 0.5s ease forwards;}
+@keyframes flash {0%{transform:scale(1);}25%{transform:scale(1.1);opacity:0.8;}50%{transform:scale(1.2);opacity:1;}75%{transform:scale(1.1);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
+.card.flash { animation: flash 0.7s ease; }
+@keyframes rotateSkip {0%{transform:rotate(0deg);}50%{transform:rotate(15deg);}100%{transform:rotate(0deg);}}
+.card.rotate { animation: rotateSkip 0.5s ease; }
+.card.wild.transition { transition: background 0.6s ease; }
+#topCard.zoom { transform: scale(1.2); transition: transform 0.3s ease; }
+#message {position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background: rgba(0,0,0,0.7); padding:20px 30px; border-radius:12px; font-size:20px; display:none; z-index:100;}
+footer{margin-top:20px; text-align:center; font-size:14px; opacity:0.8;}
+button:hover{opacity:0.85;}
